@@ -16,6 +16,7 @@ import com.davidsant7e.emperador.nucleo.Gemini
 import com.davidsant7e.emperador.nucleo.Habitacion
 import com.davidsant7e.emperador.nucleo.Inventario
 import com.davidsant7e.emperador.nucleo.Objeto
+import com.davidsant7e.emperador.registro.Registro
 import java.io.IOException
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
@@ -112,6 +113,7 @@ class EmperadorViewModel(app: Application) : AndroidViewModel(app) {
                     try {
                         nombres += Fotos.importar(getApplication<Application>(), u, almacen.carpetaFotos)
                     } catch (e: Exception) {
+                        Registro.error("FOTOS", e)
                         fallos++
                     }
                 }
@@ -154,14 +156,18 @@ class EmperadorViewModel(app: Application) : AndroidViewModel(app) {
                     r.nota?.let { append(" ").append(it) }
                 }
                 _estado.update { it.copy(analizando = null, mensaje = texto) }
+                Registro.evento("GEMINI", "inventario", "habitacion" to h.nombre, "fotos" to usar.size, "objetos" to r.objetos.size, "nuevos" to nuevos, "modelo" to ajustes.modelo)
                 // Si la habitación se llama genérico ("Habitación 3"), se propone el tipo que vio Gemini.
                 val tipo = r.tipoHabitacion
                 if (tipo != null && Regex("^Habitación \\d+$").matches(h.nombre)) renombrar(id, tipo)
             } catch (e: Gemini.SinClaveException) {
+                Registro.error("GEMINI", e)
                 _estado.update { it.copy(analizando = null, mensaje = "Falta la clave de Gemini.") }
             } catch (e: IOException) {
+                Registro.error("GEMINI", e)
                 _estado.update { it.copy(analizando = null, mensaje = e.message ?: "Sin conexión con Gemini.") }
             } catch (e: Exception) {
+                Registro.error("GEMINI", e)
                 _estado.update { it.copy(analizando = null, mensaje = "Error: ${e.message}") }
             }
         }

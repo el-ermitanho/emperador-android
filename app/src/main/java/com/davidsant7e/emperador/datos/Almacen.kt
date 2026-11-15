@@ -2,6 +2,7 @@ package com.davidsant7e.emperador.datos
 
 import android.content.Context
 import com.davidsant7e.emperador.nucleo.Casa
+import com.davidsant7e.emperador.registro.Registro
 import java.io.File
 
 /** La casa se guarda como un JSON en la memoria privada de la app; las fotos, en filesDir/fotos. */
@@ -12,6 +13,7 @@ class Almacen(private val ctx: Context) {
     fun cargar(): Casa = try {
         if (archivo.exists()) Casa.deJson(archivo.readText()) else Casa()
     } catch (e: Exception) {
+        Registro.error("ALMACEN", e)
         // Un archivo dañado no debe impedir abrir la app: se aparta y se empieza de nuevo.
         archivo.renameTo(File(ctx.filesDir, "casa-danada-${System.currentTimeMillis()}.json"))
         Casa()

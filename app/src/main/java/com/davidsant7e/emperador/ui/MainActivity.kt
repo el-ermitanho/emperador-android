@@ -19,6 +19,7 @@ import androidx.core.content.FileProvider
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.davidsant7e.emperador.datos.Ubicacion
 import com.davidsant7e.emperador.nucleo.Inventario
+import com.davidsant7e.emperador.registro.Registro
 import java.io.File
 import java.time.LocalDate
 
@@ -84,6 +85,7 @@ class MainActivity : ComponentActivity() {
         try {
             tomarFoto.launch(uri)
         } catch (e: ActivityNotFoundException) {
+            Registro.error("CAMARA", e)
             Toast.makeText(this, "No hay una app de cámara.", Toast.LENGTH_LONG).show()
         }
     }
