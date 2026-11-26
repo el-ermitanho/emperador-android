@@ -216,7 +216,7 @@ private fun DialogoDireccion(onGuardar: (Abertura) -> Unit, onCerrar: () -> Unit
         title = { Text("¿Hacia dónde mira?") },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                Text("De adentro hacia afuera. En Bogotá el sol sale por el oriente (E) y se oculta por el occidente (O).", style = MaterialTheme.typography.bodySmall)
+                Text("De adentro hacia afuera. El sol sale por el oriente (E) y se oculta por el occidente (O).", style = MaterialTheme.typography.bodySmall)
                 // Rosa de los vientos en una cuadrícula de 3 × 3.
                 val filas = listOf(listOf("NO", "N", "NE"), listOf("O", null, "E"), listOf("SO", "S", "SE"))
                 Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
