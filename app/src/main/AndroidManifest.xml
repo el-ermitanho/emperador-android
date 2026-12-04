@@ -52,12 +52,12 @@
 
         <!-- Registro (log) de la app: arranca solo con el proceso; se comparte desde el atajo del ícono. -->
         <provider
-            android:name="com.davidsant7e.emperador.registro.RegistroInicio"
+            android:name="io.github.el_ermitanho.emperador.app.registro.RegistroInicio"
             android:authorities="${applicationId}.registro"
             android:exported="false"
             android:initOrder="1000" />
         <activity
-            android:name="com.davidsant7e.emperador.registro.EnviarRegistroActivity"
+            android:name="io.github.el_ermitanho.emperador.app.registro.EnviarRegistroActivity"
             android:exported="true"
             android:excludeFromRecents="true"
             android:noHistory="true"

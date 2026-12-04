@@ -28,6 +28,8 @@ El Emperador pone orden: qué hay, dónde y cuánto.
 
 ## Instalar
 
+**Sin el PC**: descarga el [APK OTA público](https://github.com/el-ermitanho/el-ermitanho.github.io/releases/download/el-emperador-ultima/el-emperador.apk).
+
 1. Abre la carpeta en **Android Studio** y deja que sincronice Gradle.
 2. Conecta el celular con depuración USB y pulsa **Run** (o *Build → Build APK(s)*).
 3. En la app: **⚙ → Clave de Gemini**. Se crea gratis en [aistudio.google.com/apikey](https://aistudio.google.com/apikey) y se guarda **cifrada** con el Android Keystore.
@@ -50,3 +52,5 @@ El Emperador pone orden: qué hay, dónde y cuánto.
 Pruebas del núcleo: `./gradlew test`.
 
 Parte del mazo de [davidsant7e](https://github.com/davidsant7e).
+
+Detalles de firma y publicación OTA: [docs/ota.md](docs/ota.md).
