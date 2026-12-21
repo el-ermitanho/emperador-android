@@ -22,6 +22,11 @@ import io.github.el_ermitanho.emperador.app.nucleo.Inventario
 import io.github.el_ermitanho.emperador.app.registro.Registro
 import java.io.File
 import java.time.LocalDate
+import io.github.el_ermitanho.arcanos.ui.ArcanosTema
+import io.github.el_ermitanho.arcanos.ui.arcanosFamiliasGoogle
+import io.github.el_ermitanho.emperador.app.R
+
+private val familias by lazy { arcanosFamiliasGoogle(R.array.arcanos_fuentes_certs) }
 
 class MainActivity : ComponentActivity() {
     private val vm: EmperadorViewModel by viewModels()
@@ -50,7 +55,7 @@ class MainActivity : ComponentActivity() {
         savedInstanceState?.getString("destino")?.let { destinoFotos = it }
         savedInstanceState?.getString("camara")?.let { fotoCamara = Uri.parse(it) }
         setContent {
-            TemaEmperador {
+            ArcanosTema(familias = familias) {
                 val e by vm.estado.collectAsStateWithLifecycle()
                 App(
                     e, vm,

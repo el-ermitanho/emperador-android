@@ -45,13 +45,13 @@ import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import io.github.el_ermitanho.emperador.app.datos.Brujula
 import io.github.el_ermitanho.emperador.app.nucleo.Abertura
 import io.github.el_ermitanho.emperador.app.nucleo.Coordenadas
 import io.github.el_ermitanho.emperador.app.nucleo.Habitacion
 import io.github.el_ermitanho.emperador.app.nucleo.Inventario
 import io.github.el_ermitanho.emperador.app.nucleo.Sol
+import io.github.el_ermitanho.arcanos.ui.Arcanos
 import java.time.LocalDate
 import java.time.ZoneId
 
@@ -180,8 +180,8 @@ private fun DialogoBrujula(e: Estado, onGuardar: (Abertura) -> Unit, onCerrar: (
                 if (l == null) {
                     CircularProgressIndicator()
                 } else {
-                    Text("↑", fontSize = 40.sp, modifier = Modifier.rotate(-l.azimut.toFloat()), color = MaterialTheme.colorScheme.secondary)
-                    Text("${Sol.punto(l.azimut)}  ${Math.round(l.azimut)}°", fontSize = 34.sp, fontWeight = FontWeight.Bold)
+                    Text("↑", style = Arcanos.estilos.numeroGrande, modifier = Modifier.rotate(-l.azimut.toFloat()), color = MaterialTheme.colorScheme.secondary)
+                    Text("${Sol.punto(l.azimut)}  ${Math.round(l.azimut)}°", style = Arcanos.estilos.numeroGrande)
                     Text("mira al ${Sol.nombrePunto(l.azimut)} (la flecha señala el norte)", style = MaterialTheme.typography.bodySmall)
                     if (l.inclinado) AvisoCorto("Pon el teléfono más derecho (vertical).")
                     if (l.precision <= 1) AvisoCorto("Brújula poco precisa: mueve el teléfono dibujando un 8 en el aire y vuelve a apuntar.")
