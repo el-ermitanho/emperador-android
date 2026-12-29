@@ -45,7 +45,7 @@ object Inventario {
 
     /** CSV con BOM (Excel lo abre con tildes) y separador coma; una fila por objeto. */
     fun csv(casa: Casa, incluirSinRevisar: Boolean = true): String {
-        val sb = StringBuilder("﻿")
+        val sb = StringBuilder("\uFEFF")
         sb.append("Habitación,Objeto,Categoría,Cantidad,Ubicación,Notas,Revisado\r\n")
         for (h in casa.habitaciones) {
             for (o in ordenados(h.objetos)) {
